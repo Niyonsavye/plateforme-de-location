@@ -1,0 +1,68 @@
+# .gitignore - Fichiers à ignorer lors du versionning
+
+# Fichiers de configuration locaux
+config/database.php
+config/config.local.php
+
+# Fichiers temporaires et système
+*.tmp
+*.log
+*.cache
+.DS_Store
+Thumbs.db
+
+# Dossiers système
+.git/
+.github/
+.vscode/
+.idea/
+
+# Node modules (si utilisation de build tools)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Fichiers de déploiement
+.env
+.env.local
+.env.*.php
+
+# Uploads d'utilisateurs
+public/images/uploads/*
+!public/images/uploads/.gitkeep
+
+# IDE
+*.swp
+*.swo
+*~
+.project
+.buildpath
+.classpath
+.settings
+
+# Dossier temporaire PHP
+session_data/
+tmp/
+cache/
+
+# Fichiers de développement
+debug.log
+test_database.sql
+
+# OS
+.AppleDouble
+.AppleDBDouble
+._*
+.nfs*
+
+# Composer (si utilisation)
+composer.lock
+vendor/
+
+# PHP
+php_errors.log
+
+# Fichiers de sauvegarde
+*.bak
+*.backup
+backup/

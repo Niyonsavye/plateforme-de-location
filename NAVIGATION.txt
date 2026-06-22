@@ -1,0 +1,245 @@
+FLUX DE NAVIGATION - PLATEFORME DE LOCATION
+============================================
+
+┌─────────────────────────────────────────────────────────────┐
+│                                                               │
+│                    🏠 ACCUEIL                                │
+│                                                               │
+│   - Logo et présentation                                     │
+│   - Boutons Connexion/Inscription (non connecté)             │
+│   - Accès aux annonces                                       │
+│                                                               │
+└─────────────────────────────────────────────────────────────┘
+                               │
+                ┌──────────────┼──────────────┐
+                │              │              │
+                ▼              ▼              ▼
+           [CONNEXION]  [INSCRIPTION]  [ANNONCES]
+                │              │              │
+                
+════════════════════════════════════════════════════════════════
+
+1️⃣  FLUX D'AUTHENTIFICATION
+════════════════════════════════════════════════════════════════
+
+INSCRIPTION
+├── Saisir: Nom, Prénom, Email, Mot de passe
+├── Choisir rôle: Locataire ou Propriétaire
+└── ✅ Compte créé → Redirection Connexion
+
+CONNEXION
+├── Saisir: Email, Mot de passe
+├── Validation BCRYPT
+└── ✅ Connecté → Accueil avec menu personnalisé
+
+PROFIL (après connexion)
+├── Voir et modifier: Nom, Prénom, Email
+├── Changer le mot de passe
+└── ✅ Mis à jour → Redirection profil
+
+DÉCONNEXION
+└── ✅ Session détruite → Accueil
+
+════════════════════════════════════════════════════════════════
+
+2️⃣  FLUX LOCATAIRE
+════════════════════════════════════════════════════════════════
+
+PARCOURIR ANNONCES
+├── Liste des annonces disponibles
+├── Filtrer par catégorie
+├── Rechercher par terme
+└── Cliquer "Voir détails"
+
+CONSULTER DÉTAILS
+├── Titre, description, prix
+├── Avis des autres locataires
+├── Photos (future amélioration)
+├── Propriétaire contact
+└── Bouton "Réserver"
+
+RÉSERVER
+├── Sélectionner dates début et fin
+├── Vérification automatique disponibilité
+├── Montant calculé automatiquement
+├── ✅ Réservation en attente → Notification propriétaire
+
+MES RÉSERVATIONS
+├── Liste de toutes les réservations
+├── Statuts: En attente, Confirmée, Annulée, Terminée
+├── Détails de chaque réservation
+└── Possibilité d'annuler si pas confirmée
+
+LAISSER UN AVIS (après location confirmée)
+├── Note: 1 à 5 étoiles
+├── Commentaire optionnel
+├── ✅ Publié → Visible sur l'annonce
+└── Possibilité supprimer son avis
+
+════════════════════════════════════════════════════════════════
+
+3️⃣  FLUX PROPRIÉTAIRE
+════════════════════════════════════════════════════════════════
+
+CRÉER ANNONCE (nouveau)
+├── Remplir:
+│   ├── Titre
+│   ├── Description détaillée
+│   ├── Adresse
+│   ├── Prix par jour
+│   └── Catégorie
+├── (Futur) Ajouter photos
+└── ✅ Créée → Visible aux locataires
+
+MES ANNONCES
+├── Tableau de toutes les annonces
+├── Voir: Titre, Prix, Avis, Disponibilité
+├── Actions:
+│   ├── Voir (afficher au public)
+│   └── Éditer (modifier)
+└── Aperçu des avis reçus
+
+ÉDITER ANNONCE
+├── Modifier tous les champs
+├── Activer/désactiver disponibilité
+└── ✅ Mise à jour → Reflet immédiat
+
+SUPPRIMER ANNONCE
+├── Confirmation
+└── ✅ Supprimée → Annulation de toutes les réservations
+
+GÉRER RÉSERVATIONS
+├── Liste des réservations reçues
+├── Filtrer par statut
+├── Actions:
+│   ├── Confirmer (passer de "en attente" à "confirmée")
+│   ├── Refuser (passer de "en attente" à "annulée")
+│   └── Voir détails
+└── Information contact locataire
+
+════════════════════════════════════════════════════════════════
+
+4️⃣  FLUX ADMINISTRATEUR
+════════════════════════════════════════════════════════════════
+
+GÉRER CATÉGORIES
+├── Liste des catégories
+├── Créer nouvelle catégorie
+├── Éditer une catégorie
+└── Supprimer une catégorie
+
+(Futur) DASHBOARD ADMIN
+├── Statistiques globales
+├── Gestion des utilisateurs
+├── Gestion des réservations
+└── Modération des avis
+
+════════════════════════════════════════════════════════════════
+
+NAVIGATION DANS LA BARRE
+════════════════════════════════════════════════════════════════
+
+NON CONNECTÉ:
+┌──────────────────────────────────────┐
+│ Accueil | Annonces | Connexion | Inscription │
+└──────────────────────────────────────┘
+
+CONNECTÉ EN TANT QUE LOCATAIRE:
+┌─────────────────────────────────────────────┐
+│ Accueil | Annonces | Réservations | ▼ Prénom │
+│                          Profil       │
+│                          Déconnexion   │
+└─────────────────────────────────────────────┘
+
+CONNECTÉ EN TANT QUE PROPRIÉTAIRE:
+┌──────────────────────────────────────────────────────────┐
+│ Accueil | Annonces | Réservations |             │ ▼ Prénom │
+│ Mes Annonces | Créer Annonce |         Profil       │
+│                                   Déconnexion   │
+└──────────────────────────────────────────────────────────┘
+
+CONNECTÉ EN TANT QU'ADMINISTRATEUR:
+┌────────────────────────────────────────────────────────────┐
+│ Accueil | Annonces | Réservations | Admin | ▼ Prénom       │
+│                                       Catégories │
+│                                       Profil       │
+│                                       Déconnexion   │
+└────────────────────────────────────────────────────────────┘
+
+════════════════════════════════════════════════════════════════
+
+DIAGRAMME DES STATUTS DE RÉSERVATION
+════════════════════════════════════════════════════════════════
+
+   CRÉATION
+      │
+      ▼
+   EN ATTENTE ──────┐
+      │            │
+      │ Propriétaire confirme
+      │            │
+      │            ▼
+      │         CONFIRMÉE
+      │            │
+      │            ▼ Localataire peut laisser avis
+      │         (Terminée après date fin)
+      │            │
+      │            ▼
+      │         TERMINÉE ✅
+      │
+      ├───── X Locataire annule
+      │      OU Propriétaire refuse
+      │
+      ▼
+   ANNULÉE ❌
+
+════════════════════════════════════════════════════════════════
+
+PAGES ET ROUTES
+════════════════════════════════════════════════════════════════
+
+PUBLIC (non connecté):
+  GET  /?                          Accueil
+  GET  /?page=auth&action=inscription      Inscription
+  GET  /?page=auth&action=connexion        Connexion
+  POST /?page=auth&action=inscription      Traiter inscription
+  POST /?page=auth&action=connexion        Traiter connexion
+
+  GET  /?page=annonces                     Liste annonces
+  GET  /?page=annonces&action=detail&id=1 Détail annonce
+
+CONNECTÉ (Locataire):
+  GET  /?page=reservations                 Mes réservations
+  GET  /?page=reservations&action=creer&annonce_id=1 Créer réservation
+  POST /?page=reservations&action=creer    Traiter réservation
+  
+  GET  /?page=avis&action=ajouter&annonce_id=1 Ajouter avis
+  POST /?page=avis&action=ajouter          Traiter avis
+
+CONNECTÉ (Propriétaire):
+  GET  /?page=annonces&action=mes_annonces Mes annonces
+  GET  /?page=annonces&action=creer        Créer annonce
+  POST /?page=annonces&action=creer        Traiter création
+  GET  /?page=annonces&action=editer&id=1 Éditer annonce
+  POST /?page=annonces&action=editer&id=1 Traiter modification
+  GET  /?page=annonces&action=supprimer&id=1 Supprimer annonce
+
+  GET  /?page=reservations&action=confirmer&id=1 Confirmer
+  GET  /?page=reservations&action=annuler&id=1   Annuler
+
+CONNECTÉ (Admin):
+  GET  /?page=admin                        Liste catégories
+  GET  /?page=admin&action=creer           Créer catégorie
+  POST /?page=admin&action=creer           Traiter création
+  GET  /?page=admin&action=editer&id=1    Éditer catégorie
+  POST /?page=admin&action=editer&id=1    Traiter modification
+  GET  /?page=admin&action=supprimer&id=1 Supprimer catégorie
+
+TOUS CONNECTÉS:
+  GET  /?page=profil                       Mon profil
+  POST /?page=profil                       Mettre à jour profil
+  GET  /?page=auth&action=deconnexion     Déconnexion
+
+════════════════════════════════════════════════════════════════
+
+Plateforme de Location v1.0 - Navigation Complète ✅
